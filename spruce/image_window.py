@@ -6,6 +6,7 @@ import threading
 from gi.repository import Adw, Gio, GLib, Gtk, Pango
 
 from . import images
+from .menu import main_menu
 
 OUTPUT_LABELS = ['New copies', 'Replace originals']
 
@@ -42,6 +43,7 @@ class ImageWindow(Adw.ApplicationWindow):
         self.go = Gtk.Button(label=self.verb)
         self.go.add_css_class('suggested-action')
         self.go.connect('clicked', self._on_go)
+        header.pack_end(main_menu(app))
         header.pack_end(self.go)
         self.toolbar.add_top_bar(header)
 

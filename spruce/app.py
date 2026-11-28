@@ -17,6 +17,7 @@ gi.require_version('Adw', '1')
 from gi.repository import Adw, Gio, GLib, Gtk  # noqa: E402
 
 from . import __version__, images, rename  # noqa: E402
+from .menu import main_menu  # noqa: E402
 
 APP_ID = 'io.github.webhookstudios.Spruce'
 
@@ -38,9 +39,7 @@ class HomeWindow(Adw.ApplicationWindow):
         super().__init__(application=app, title='Spruce', default_width=480, default_height=560)
         view = Adw.ToolbarView()
         header = Adw.HeaderBar()
-        menu = Gio.Menu()
-        menu.append('About Spruce', 'app.about')
-        header.pack_end(Gtk.MenuButton(icon_name='open-menu-symbolic', menu_model=menu, tooltip_text='Main menu'))
+        header.pack_end(main_menu(app))
         view.add_top_bar(header)
         self.toasts = Adw.ToastOverlay(child=view)
         self.set_content(self.toasts)
@@ -126,7 +125,11 @@ class SpruceApp(Adw.Application):
     def do_startup(self):
         Adw.Application.do_startup(self)
         from . import sedge
+        from .sedge import picker
         sedge.apply()
+        # One theme choice for Spruce's home window and all three tools.
+        self.theme_store = picker.FileStore(APP_ID)
+        self.theme = picker.ThemeManager(self.theme_store)
         about = Gio.SimpleAction.new('about', None)
         about.connect('activate', lambda *_: Adw.AboutDialog(
             application_name='Spruce', application_icon=APP_ID, version=__version__,

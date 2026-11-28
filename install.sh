@@ -35,6 +35,9 @@ mkdir -p "$DEST" "$DATA/applications" "$DATA/icons/hicolor/scalable/apps" \
 rm -rf "$DEST"
 mkdir -p "$DEST/spruce"
 cp "$ROOT"/spruce/*.py "$DEST/spruce/"
+# The Sedge kit: fonts, stylesheets and the theme picker.
+cp -r "$ROOT/spruce/sedge" "$DEST/spruce/"
+find "$DEST/spruce/sedge" -name __pycache__ -prune -exec rm -rf {} +
 cp "$ROOT/bin/spruce" "$DEST/launcher.py"
 
 # A small wrapper so "spruce rename FILE..." and friends work in a terminal too.

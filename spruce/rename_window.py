@@ -4,6 +4,7 @@ import os
 from gi.repository import Adw, Gio, GLib, GObject, Gtk, Pango
 
 from . import rename
+from .menu import main_menu
 from .rename import Item, Options
 
 CASE_LABELS = ['Keep as is', 'lowercase', 'UPPERCASE', 'Title Case', 'Sentence case']
@@ -58,6 +59,7 @@ class RenameWindow(Adw.ApplicationWindow):
         self.apply_button = Gtk.Button(label='Rename')
         self.apply_button.add_css_class('suggested-action')
         self.apply_button.connect('clicked', self._on_apply)
+        header.pack_end(main_menu(app))
         header.pack_end(self.apply_button)
         self.undo_button = Gtk.Button(icon_name='edit-undo-symbolic', tooltip_text='Undo the last rename')
         self.undo_button.connect('clicked', self._on_undo)
