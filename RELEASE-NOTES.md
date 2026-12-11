@@ -1,13 +1,11 @@
-# Spruce 1.3.0
+# Spruce 1.3.1
 
-Spruce now has a theme picker. Everything else works as before.
+A new look for the icon. Everything else works exactly as before.
 
-- Every Spruce window has a theme picker at the top of its main menu: twelve color themes, light, dark or system for the Sedge theme, and ten accent colors.
-- One choice covers the home window, Bulk Rename, Resize Images and Convert Images.
-- Installing from source with install.sh now copies the shared style files too.
+- The app icon has a warm gold touch, matching the newer apps in the family.
 
 Install:
 
 ```bash
-sudo apt install ./spruce_1.3.0_all.deb
+sudo apt install ./spruce_1.3.1_all.deb
 ```
