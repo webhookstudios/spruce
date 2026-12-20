@@ -128,7 +128,7 @@ class SpruceApp(Adw.Application):
         from .sedge import picker
         sedge.apply()
         # One theme choice for Spruce's home window and all three tools.
-        self.theme_store = picker.FileStore(APP_ID)
+        self.theme_store = picker.SharedStore(APP_ID, 'Spruce', picker.FileStore(APP_ID))
         self.theme = picker.ThemeManager(self.theme_store)
         about = Gio.SimpleAction.new('about', None)
         about.connect('activate', lambda *_: Adw.AboutDialog(
